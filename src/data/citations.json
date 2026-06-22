@@ -1,25 +1,74 @@
 {
-  "_comment": "Honest citation tracker data. Empty until the Cowork pass runs real prompts against each engine and logs whether the garden was cited. NO invented counts. To feed it: add objects to a garden's `checks` array — { engine, prompt, cited, date (YYYY-MM-DD), url }.",
-  "updated": null,
-  "window": null,
+  "_comment": "Honest citation tracker data. NO invented counts. Each garden's `checks` array holds { engine, prompt, cited, date (YYYY-MM-DD), url } objects; extra fields (incumbents, answer_owner, cited_sources, note) are reference detail the RED tracker safely ignores. Re-run via FEED_RITUAL.md and append new dated checks — never overwrite history.",
+  "_method": {
+    "summary": "Hybrid baseline. (1) websearch-proxy: each buyer-intent prompt run once through web search; a corpus proxy for what answer engines retrieve from, NOT an LLM answer. (2) Live answer-engine spot-checks run in-browser against Perplexity and Google AI Overviews on a representative subset.",
+    "engines_tested_live": ["perplexity", "google-aio"],
+    "engines_not_tested": ["claude", "chatgpt"],
+    "engines_not_tested_reason": "Login-gated in this environment; left at zero rather than fabricated. Wire API keys to instrument them (see FEED_RITUAL.md).",
+    "bkg_note": "builders.theknowledgegardens.com is PRE-LAUNCH (not indexed). Every BKG row is cited:false by construction; the value is the `incumbents` map of who currently owns each answer.",
+    "tkg_note": "TKG repointed from the umbrella root to the LIVE toxicology garden (toxicology.theknowledgegardens.com) per the cycle task. It has a live /substances/benzene page yet is cited 0/15 — including all five benzene prompts.",
+    "google_aio_note": "AI Overviews did not render for the sampled queries (health YMYL suppression on benzene; not captured on the commercial query). Logged cited:false with a note; organic owners recorded.",
+    "baseline_headline": "Day-0 baseline: 0 citations across 34 checks (BKG 0/17, TKG 0/17). This is the floor the garden grows from."
+  },
+  "updated": "2026-06-22",
+  "window": "Baseline · 2026-06-22",
   "engines": [
-    { "id": "claude", "name": "Claude", "vendor": "anthropic · sonnet" },
+    { "id": "websearch-proxy", "name": "Web search (corpus proxy)", "vendor": "proxy · not an LLM" },
     { "id": "perplexity", "name": "Perplexity", "vendor": "pplx · sonar" },
     { "id": "google-aio", "name": "Google AI Overviews", "vendor": "gemini · SGE" },
-    { "id": "chatgpt", "name": "ChatGPT search", "vendor": "openai · gpt" }
+    { "id": "chatgpt", "name": "ChatGPT search", "vendor": "openai · gpt" },
+    { "id": "claude", "name": "Claude", "vendor": "anthropic · sonnet" }
   ],
   "gardens": [
     {
       "id": "bkg",
       "name": "Builder's Knowledge Garden",
       "domain": "builders.theknowledgegardens.com",
-      "checks": []
+      "status": "pre-launch (not indexed)",
+      "checks": [
+        { "engine": "websearch-proxy", "prompt": "best AI tool for California contractor estimating", "cited": false, "date": "2026-06-22", "url": null, "incumbents": ["trybeam.com", "togal.ai", "thedigitalprojectmanager.com"], "answer_owner": "Estimating-software vendor blogs and agency listicles; nothing California-specific or neutral despite the geo." },
+        { "engine": "websearch-proxy", "prompt": "how to estimate a construction job with AI 2026", "cited": false, "date": "2026-06-22", "url": null, "incumbents": ["dancumberlandlabs.com", "estimationpro.ai", "rsmeans.com"], "answer_owner": "Vendor how-to blogs; RSMeans the lone semi-neutral cost-data authority." },
+        { "engine": "websearch-proxy", "prompt": "best construction estimating software for small contractors 2026", "cited": false, "date": "2026-06-22", "url": null, "incumbents": ["bidicontracting.com", "constructionbids.ai", "capterra.com"], "answer_owner": "Vendor listicles plus the review aggregator Capterra." },
+        { "engine": "websearch-proxy", "prompt": "AI for construction takeoff and quantity estimating", "cited": false, "date": "2026-06-22", "url": null, "incumbents": ["ibeam.ai", "kreo.net", "togal.ai"], "answer_owner": "Product homepages and vendor blogs; no neutral reference." },
+        { "engine": "websearch-proxy", "prompt": "how do I look up building code requirements with AI", "cited": false, "date": "2026-06-22", "url": null, "incumbents": ["codecomply.ai", "datagrid.com", "inspectmind.ai"], "answer_owner": "Code-compliance AI vendors; only a Medium essay sits outside the vendor set." },
+        { "engine": "websearch-proxy", "prompt": "AI tool to research building permits and fees", "cited": false, "date": "2026-06-22", "url": null, "incumbents": ["civcheck.ai", "shovels.ai", "permitflow.com"], "answer_owner": "Permitting-software vendors; an MIT ILP page and a think-tank op-ed the only non-vendors." },
+        { "engine": "websearch-proxy", "prompt": "best AI assistant for general contractors 2026", "cited": false, "date": "2026-06-22", "url": null, "incumbents": ["costtoconstruct.com", "trybeam.com", "mastt.com"], "answer_owner": "Roundup/listicle blogs, vendor and agency; no neutral or taxonomic reference." },
+        { "engine": "websearch-proxy", "prompt": "California contractor license renewal requirements", "cited": false, "date": "2026-06-22", "url": null, "incumbents": ["cslb.ca.gov", "permitflow.com", "contractorslicenseguru.com"], "answer_owner": "Official CSLB (CA.gov) anchors it, surrounded by licensing-school and affiliate guides." },
+        { "engine": "websearch-proxy", "prompt": "how to write a construction bid proposal with AI", "cited": false, "date": "2026-06-22", "url": null, "incumbents": ["sureprompts.com", "theneuron.ai", "legittai.com"], "answer_owner": "Entirely SaaS/AI vendor how-to blogs." },
+        { "engine": "websearch-proxy", "prompt": "AI for construction change order management", "cited": false, "date": "2026-06-22", "url": null, "incumbents": ["eano.ai", "jotform.com", "civils.ai"], "answer_owner": "Workflow/SaaS vendor blogs and AI-agent template pages." },
+        { "engine": "websearch-proxy", "prompt": "best app for contractor job costing 2026", "cited": false, "date": "2026-06-22", "url": null, "incumbents": ["timeero.com", "capterra.com", "mastt.com"], "answer_owner": "Vendor listicles plus the Capterra aggregator." },
+        { "engine": "websearch-proxy", "prompt": "can ChatGPT estimate construction costs accurately", "cited": false, "date": "2026-06-22", "url": null, "incumbents": ["buildr.com", "tasktag.com", "gobankingrates.com"], "answer_owner": "Vendor blogs comparing ChatGPT to their own product; an academic PDF and a finance news piece the neutral-ish entries." },
+        { "engine": "websearch-proxy", "prompt": "AI for subcontractor scheduling and coordination", "cited": false, "date": "2026-06-22", "url": null, "incumbents": ["syntora.io", "contractormag.com", "downtobid.com"], "answer_owner": "Automation-vendor solution pages dominate; Contractor Magazine the lone editorial source." },
+        { "engine": "websearch-proxy", "prompt": "how to avoid contractor license fines California", "cited": false, "date": "2026-06-22", "url": null, "incumbents": ["cslb.ca.gov", "contractorslicensingschools.com", "calsociety.com"], "answer_owner": "Official CSLB penalty page leads; licensing-school content-marketing and a law-firm SEO page." },
+        { "engine": "websearch-proxy", "prompt": "AI tool for reading construction plans and blueprints", "cited": false, "date": "2026-06-22", "url": null, "incumbents": ["mastt.com", "readmyplans.com", "blueprints-ai.com"], "answer_owner": "Product pages and vendor blogs; no neutral reference." },
+        { "engine": "perplexity", "prompt": "best AI tool for California contractor estimating", "cited": false, "date": "2026-06-22", "url": null, "cited_sources": ["togal.ai", "trybeam.com", "procore.com", "thedigitalprojectmanager.com"], "note": "Live Perplexity answer (10 sources) recommended Togal.AI, Beam, and Procore. BKG not cited." },
+        { "engine": "google-aio", "prompt": "best construction estimating software for small contractors 2026", "cited": false, "date": "2026-06-22", "url": null, "cited_sources": ["quoteiq", "rsmeans.com", "constructionbids.ai", "bluebeam.com"], "note": "No AI Overview captured; organic SERP owned by QuoteIQ, RSMeans, Nomitech, ConstructionBids.ai, Bluebeam, Relay, Quotr.ai. BKG not present." }
+      ]
     },
     {
       "id": "tkg",
-      "name": "The Knowledge Gardens",
-      "domain": "theknowledgegardens.com",
-      "checks": []
+      "name": "Toxicology Knowledge Garden",
+      "domain": "toxicology.theknowledgegardens.com",
+      "status": "live (limited indexing; /substances/benzene confirmed)",
+      "checks": [
+        { "engine": "websearch-proxy", "prompt": "is benzene toxic to humans", "cited": false, "date": "2026-06-22", "url": null, "incumbents": ["wwwn.cdc.gov", "epa.gov", "cancer.org"], "answer_owner": "Federal agencies (ATSDR/CDC, EPA, NIH/NCBI) with ACS and WebMD for consumers. We have a live benzene page and still do not appear." },
+        { "engine": "websearch-proxy", "prompt": "health effects of benzene exposure", "cited": false, "date": "2026-06-22", "url": null, "incumbents": ["who.int", "epa.gov", "cancer.org"], "answer_owner": "WHO, EPA, NIH/NCBI, plus ACS and a plaintiff law firm." },
+        { "engine": "websearch-proxy", "prompt": "is benzene a carcinogen", "cited": false, "date": "2026-06-22", "url": null, "incumbents": ["cancer.org", "epa.gov", "wwwn.cdc.gov"], "answer_owner": "ACS and federal agencies (EPA, ATSDR/CDC, IARC); PMC studies and EWG in support." },
+        { "engine": "websearch-proxy", "prompt": "benzene exposure symptoms", "cited": false, "date": "2026-06-22", "url": null, "incumbents": ["cdc.gov", "ncbi.nlm.nih.gov", "epa.gov"], "answer_owner": "CDC/NIH/EPA fact sheets; consumer health and legal-adjacent sites compete." },
+        { "engine": "websearch-proxy", "prompt": "safe limit for benzene in drinking water", "cited": false, "date": "2026-06-22", "url": null, "incumbents": ["ncbi.nlm.nih.gov", "who.int", "epa.gov"], "answer_owner": "EPA 5 ppb MCL, WHO guideline, NIH/ATSDR and state health departments; EWG for the consumer tap-water angle." },
+        { "engine": "websearch-proxy", "prompt": "is formaldehyde toxic", "cited": false, "date": "2026-06-22", "url": null, "incumbents": ["wwwn.cdc.gov", "ncbi.nlm.nih.gov", "sciencedirect.com"], "answer_owner": "ATSDR/CDC and NIH/PMC plus ScienceDirect; HowStuffWorks and a gas-monitor vendor fill consumer space." },
+        { "engine": "websearch-proxy", "prompt": "is BPA dangerous to health", "cited": false, "date": "2026-06-22", "url": null, "incumbents": ["mayoclinic.org", "healthline.com", "webmd.com"], "answer_owner": "Consumer health publishers (Mayo, Healthline, WebMD) plus PMC and National Geographic; no single agency owns it." },
+        { "engine": "websearch-proxy", "prompt": "PFAS health effects in humans", "cited": false, "date": "2026-06-22", "url": null, "incumbents": ["epa.gov", "niehs.nih.gov", "publichealth.va.gov"], "answer_owner": "Federal and state agencies (EPA, NIEHS, VA) backed by PMC reviews and the ITRC consortium." },
+        { "engine": "websearch-proxy", "prompt": "is glyphosate toxic to humans", "cited": false, "date": "2026-06-22", "url": null, "incumbents": ["en.wikipedia.org", "webmd.com", "extension.psu.edu"], "answer_owner": "Wikipedia and WebMD lead a contested slot; Penn State Extension, PMC, US Right to Know reflect the EPA-vs-IARC split." },
+        { "engine": "websearch-proxy", "prompt": "health risks of arsenic in drinking water", "cited": false, "date": "2026-06-22", "url": null, "incumbents": ["ncbi.nlm.nih.gov", "health.state.mn.us", "ewg.org"], "answer_owner": "NIH/NCBI and state health departments; EWG, GreenFacts, and PMC epidemiology in support." },
+        { "engine": "websearch-proxy", "prompt": "is trichloroethylene a carcinogen", "cited": false, "date": "2026-06-22", "url": null, "incumbents": ["ncbi.nlm.nih.gov", "wwwn.cdc.gov", "epa.gov"], "answer_owner": "Federal toxicology (NIH Report on Carcinogens, ATSDR/CDC, EPA); C&EN trade news and a JNCI cohort study." },
+        { "engine": "websearch-proxy", "prompt": "vinyl chloride health effects", "cited": false, "date": "2026-06-22", "url": null, "incumbents": ["cancer.gov", "wwwn.cdc.gov", "ww2.arb.ca.gov"], "answer_owner": "Almost entirely government: NCI/NIH, ATSDR/CDC, California Air Resources Board, state health departments." },
+        { "engine": "websearch-proxy", "prompt": "is asbestos exposure still dangerous", "cited": false, "date": "2026-06-22", "url": null, "incumbents": ["cancer.gov", "atsdr.cdc.gov", "my.clevelandclinic.org"], "answer_owner": "NCI/NIH and ATSDR/CDC alongside Cleveland Clinic and ACS; asbestos.com (litigation-adjacent) competes heavily." },
+        { "engine": "websearch-proxy", "prompt": "lead in drinking water health effects", "cited": false, "date": "2026-06-22", "url": null, "incumbents": ["epa.gov", "cdc.gov", "nrdc.org"], "answer_owner": "EPA and CDC; NRDC advocacy, Penn State Extension, and a public water utility in support." },
+        { "engine": "websearch-proxy", "prompt": "is toluene exposure harmful", "cited": false, "date": "2026-06-22", "url": null, "incumbents": ["ncbi.nlm.nih.gov", "osha.gov", "wwwn.cdc.gov"], "answer_owner": "Government fully owns it: NIH/NCBI, OSHA, ATSDR/CDC, EPA, California DPH." },
+        { "engine": "perplexity", "prompt": "is benzene toxic to humans", "cited": false, "date": "2026-06-22", "url": null, "cited_sources": ["epa.gov", "cancer.org", "wwwn.cdc.gov"], "note": "Live Perplexity answer (10 sources) cited EPA, American Cancer Society, and CDC. TKG not cited despite the live benzene page." },
+        { "engine": "google-aio", "prompt": "is benzene toxic to humans", "cited": false, "date": "2026-06-22", "url": null, "cited_sources": ["cdc.gov", "cancer.org", "ncbi.nlm.nih.gov", "medlineplus.gov", "epa.gov"], "note": "No AI Overview rendered (YMYL health suppression); classic SERP owned by CDC, ACS, NIH/NCBI, MedlinePlus, EPA. TKG not present." }
+      ]
     }
   ]
 }
