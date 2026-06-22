@@ -1,0 +1,25 @@
+{
+  "_comment": "Honest citation tracker data. Empty until the Cowork pass runs real prompts against each engine and logs whether the garden was cited. NO invented counts. To feed it: add objects to a garden's `checks` array — { engine, prompt, cited, date (YYYY-MM-DD), url }.",
+  "updated": null,
+  "window": null,
+  "engines": [
+    { "id": "claude", "name": "Claude", "vendor": "anthropic · sonnet" },
+    { "id": "perplexity", "name": "Perplexity", "vendor": "pplx · sonar" },
+    { "id": "google-aio", "name": "Google AI Overviews", "vendor": "gemini · SGE" },
+    { "id": "chatgpt", "name": "ChatGPT search", "vendor": "openai · gpt" }
+  ],
+  "gardens": [
+    {
+      "id": "bkg",
+      "name": "Builder's Knowledge Garden",
+      "domain": "builders.theknowledgegardens.com",
+      "checks": []
+    },
+    {
+      "id": "tkg",
+      "name": "The Knowledge Gardens",
+      "domain": "theknowledgegardens.com",
+      "checks": []
+    }
+  ]
+}

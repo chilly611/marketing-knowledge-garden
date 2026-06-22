@@ -1,0 +1,153 @@
+/* ════════════════════════════════════════════════════════════════════════
+   MktKG APP SHELL — the herbarium-spine application.
+   One application, three states, switched from the spine — never scrolled.
+   Ported from the Design System board (Plate Set 07) and adapted from a
+   presentation board into the real product surface.
+   ════════════════════════════════════════════════════════════════════════ */
+
+.page { max-width: 1300px; margin: 0 auto; padding: 0 24px 64px; }
+
+/* ── MASTHEAD ─────────────────────────────────────────────────────────── */
+.board-top { border-bottom: 1px solid var(--edge-deep); position: sticky; top: 0; z-index: 20; background: var(--parchment); }
+.board-top .wall { max-width: 1300px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: baseline; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.board-top .lockup { display: flex; align-items: baseline; gap: 12px; }
+.board-top .lockup b { font-family: var(--display); font-weight: 700; font-size: 22px; color: var(--ink); letter-spacing: -0.01em; }
+
+/* ── KEY-SCREEN APP ───────────────────────────────────────────────────── */
+.app {
+  border: 1px solid var(--edge-deep); border-radius: var(--r-md);
+  box-shadow: var(--sh-plate); background: var(--cream); overflow: hidden;
+  display: grid; grid-template-columns: 64px 1fr; min-height: 760px;
+  margin-top: 28px;
+  --acc: var(--teal);
+}
+.app[data-state="green"] { --acc: var(--teal); }
+.app[data-state="gold"]  { --acc: var(--gold-deep); }
+.app[data-state="red"]   { --acc: var(--state-red); }
+
+/* herbarium spine */
+.spine { background: var(--vellum); border-right: 1px solid var(--edge-deep); display: flex; flex-direction: column; align-items: center; padding: 14px 0; gap: 6px; }
+.spine .sb-mark { width: 34px; height: 34px; margin-bottom: 14px; }
+.stab { width: 48px; padding: 14px 0; border: 1px solid transparent; border-radius: var(--r-xs); cursor: pointer; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--ink-faded); transition: background .18s var(--ease); position: relative; }
+.stab .lbl { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--mono); font-size: 9px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+.stab .dot { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid currentColor; }
+.stab[data-tab="green"] { color: var(--teal); }
+.stab[data-tab="gold"]  { color: var(--gold-deep); }
+.stab[data-tab="red"]   { color: var(--state-red); }
+.stab[aria-selected="true"] { background: var(--cream); border-color: var(--edge); }
+.stab[aria-selected="true"] .dot { background: currentColor; }
+.stab[aria-selected="true"]::before { content:""; position:absolute; left:-1px; top:8px; bottom:8px; width:3px; background: currentColor; border-radius: 2px; }
+.stab:focus-visible { outline: 2px solid var(--copper); outline-offset: 2px; }
+
+/* app body */
+.app-body { display: flex; flex-direction: column; min-width: 0; }
+.app-bar { display: flex; align-items: center; justify-content: space-between; padding: 14px 22px; border-bottom: 1px solid var(--edge); background: var(--cream-2); gap: 16px; flex-wrap: wrap; }
+.app-bar .bc { display: flex; align-items: center; gap: 9px; font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: .1em; color: var(--ink-faded); text-transform: uppercase; }
+.app-bar .bc b { color: var(--ink); }
+.app-bar .bc .sep { color: var(--edge-deep); }
+.app-bar .acc-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--acc); }
+.app-canvas { padding: 26px; overflow: auto; flex: 1; }
+
+.screen-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; margin-bottom: 22px; padding-bottom: 16px; border-bottom: 1px dashed var(--edge); flex-wrap: wrap; }
+.screen-head > div:first-child { flex: 1 1 auto; min-width: 0; }
+.screen-head > div:last-child { flex: 0 0 auto; }
+.screen-head h3 { font-family: var(--display); font-weight: 700; font-size: 30px; color: var(--ink); margin: 0; line-height: 1.06; letter-spacing: -0.01em; }
+.screen-head .sub { font-family: var(--display); font-style: italic; font-size: 16px; color: var(--ink-sepia); margin-top: 8px; }
+
+/* ── TYPE FILTER BAR (GREEN) ──────────────────────────────────────────── */
+.filters { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.filters .flabel { font-family: var(--mono); font-size: 9px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-faded); margin-right: 4px; }
+.fchip {
+  font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  padding: 5px 11px; border-radius: var(--r-pill); cursor: pointer;
+  border: 1px solid var(--edge-deep); background: var(--cream-2); color: var(--ink-faded);
+  transition: background .15s var(--ease), color .15s var(--ease), border-color .15s var(--ease);
+}
+.fchip:hover { border-color: var(--copper); color: var(--copper-deep); }
+.fchip[aria-pressed="true"] { background: var(--teal); border-color: var(--teal-deep); color: var(--cream-2); }
+.fchip .ct { opacity: .65; margin-left: 4px; font-weight: 400; }
+
+/* ── SPECIMEN CABINET GRID ────────────────────────────────────────────── */
+.cab { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.spcard { background: var(--cream-2); border: 1px solid var(--edge); border-radius: var(--r-xs); box-shadow: var(--sh-1); padding: 16px; display: flex; flex-direction: column; gap: 9px; transition: box-shadow .18s var(--ease), transform .18s var(--ease); }
+.spcard:hover { box-shadow: var(--sh-3); transform: translateY(-2px); }
+.spcard .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.spcard .plate-no { font-family: var(--mono); font-size: 9px; font-weight: 700; letter-spacing: .12em; color: var(--ink-faded); }
+.spcard h4 { font-family: var(--display); font-weight: 600; font-size: 22px; color: var(--ink); margin: 2px 0 0; line-height: 1.08; }
+.spcard .src { font-family: var(--mono); font-size: 10px; color: var(--teal); letter-spacing: .02em; word-break: break-word; }
+.spcard .cap-q { font-family: var(--display); font-style: italic; font-size: 16px; color: var(--ink-sepia); line-height: 1.45; border-left: 2px solid var(--copper); padding-left: 12px; }
+.spcard .cap-q :where(p) { margin: 0; }
+.spcard .cap-q :where(p) + :where(p) { margin-top: .5em; }
+.spcard .foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 10px; border-top: 1px dotted var(--edge); }
+.spcard .prov { font-family: var(--mono); font-size: 9px; color: var(--ink-faded); letter-spacing: .03em; }
+.spcard[hidden] { display: none; }
+
+.cab-empty { font-family: var(--display); font-style: italic; font-size: 18px; color: var(--ink-faded); padding: 40px 0; text-align: center; grid-column: 1 / -1; }
+
+/* ── GOLD · NORTH STAR ────────────────────────────────────────────────── */
+.ns { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 6px 0 4px; }
+.ns .emblem { position: relative; width: 196px; height: 196px; display: grid; place-items: center; margin: 4px 0 22px; }
+.ns .emblem > [data-halo] { position: absolute; inset: 0; }
+.ns .emblem .core { position: relative; display: flex; flex-direction: column; align-items: center; gap: 7px; }
+.ns .emblem .core .lab { font-family: var(--mono); font-size: 9px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-faded); max-width: 110px; line-height: 1.4; }
+.ns h3.vision { font-family: var(--display); font-weight: 700; font-size: clamp(28px, 3.6vw, 40px); line-height: 1.1; color: var(--ink); letter-spacing: -0.01em; margin: 0 0 16px; max-width: 22ch; }
+.ns h3.vision em { font-style: italic; color: var(--gold-deep); }
+.ns p.vision { font-family: var(--display); font-size: 19px; line-height: 1.5; color: var(--ink-sepia); margin: 0 auto 24px; max-width: 60ch; }
+.parked { display: inline-flex; transform: rotate(-2deg); font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: .14em; color: var(--gold-deep); border: 1.5px solid var(--gold-deep); border-radius: var(--r-xs); padding: 5px 10px; margin-bottom: 6px; }
+.ns-metrics { display: flex; gap: 36px; justify-content: center; border-top: 1px dashed var(--edge); padding-top: 18px; width: 100%; flex-wrap: wrap; }
+.ns-metrics .m .v { font-family: var(--display); font-weight: 700; font-size: 30px; color: var(--ink); line-height: 1; }
+.ns-metrics .m .k { font-family: var(--mono); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faded); margin-top: 4px; }
+
+/* ── RED · CITATION TRACKER ───────────────────────────────────────────── */
+.ct-top { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 22px; }
+.stat { background: var(--cream-2); border: 1px solid var(--edge); border-radius: var(--r-xs); padding: 16px; position: relative; }
+.stat .k { font-family: var(--mono); font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-faded); }
+.stat .v { font-family: var(--display); font-weight: 700; font-size: 44px; color: var(--ink); line-height: 1; margin-top: 6px; }
+.stat .v.empty { color: var(--ink-ghost); }
+.stat .delta { font-family: var(--mono); font-size: 11px; font-weight: 700; margin-top: 6px; }
+.stat .delta.up { color: var(--teal); } .stat .delta.down { color: var(--state-red); }
+.stat .delta.idle { color: var(--ink-faded); font-weight: 400; }
+
+.garden-block { margin-bottom: 18px; }
+.garden-block .gh { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 8px; flex-wrap: wrap; }
+.garden-block .gh .gname { font-family: var(--display); font-weight: 600; font-size: 21px; color: var(--ink); }
+.garden-block .gh .gdom { font-family: var(--mono); font-size: 10px; color: var(--teal); letter-spacing: .02em; }
+
+.engines { background: var(--cream-2); border: 1px solid var(--edge); border-radius: var(--r-xs); padding: 18px 20px; }
+.engines .eyebrow { font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-faded); margin-bottom: 10px; display: flex; justify-content: space-between; gap: 12px; }
+.erow { display: grid; grid-template-columns: 170px 1fr 120px; align-items: center; gap: 16px; padding: 11px 0; border-bottom: 1px dotted var(--edge); }
+.erow:last-child { border-bottom: none; }
+.erow .en { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--ink); letter-spacing: .02em; }
+.erow .en small { display:block; font-weight: 400; font-size: 9px; color: var(--ink-faded); letter-spacing: .06em; margin-top: 2px; }
+.bar-track { position: relative; height: 22px; }
+.bar-track .axis { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--dim-faint); }
+.bar-track .fill { position: absolute; left: 0; top: 50%; transform: translateY(-50%); height: 9px; background: var(--acc); border-radius: 1px; }
+.bar-track .tick { position: absolute; top: 50%; transform: translate(-50%,-50%); width: 1px; height: 12px; background: var(--dim-faint); }
+.bar-track .cap-node { position: absolute; top: 50%; transform: translate(-50%,-50%); width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--acc); background: var(--cream); }
+.erow .val { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; }
+.erow .val small { display:block; font-weight: 400; font-size: 9px; }
+.erow .val .up { color: var(--teal); } .erow .val .down { color: var(--state-red); }
+.erow .val .idle { color: var(--ink-ghost); }
+
+/* honest empty-state */
+.empty-state { border: 1px dashed var(--edge-deep); border-radius: var(--r-sm); background: var(--cream-2); padding: 28px 26px; }
+.empty-state .es-title { font-family: var(--display); font-weight: 600; font-size: 22px; color: var(--ink); margin: 0 0 8px; }
+.empty-state p { font-family: var(--display); font-size: 17px; color: var(--ink-sepia); line-height: 1.5; margin: 0 0 10px; max-width: 64ch; }
+.empty-state .await { font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--state-red); }
+
+footer.foot-bar { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--edge-deep); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+
+/* ── RESPONSIVE — spine becomes a top rail ────────────────────────────── */
+@media (max-width: 900px) {
+  .app { grid-template-columns: 1fr; }
+  .spine { flex-direction: row; flex-wrap: wrap; justify-content: flex-start; border-right: none; border-bottom: 1px solid var(--edge-deep); padding: 10px 12px; }
+  .spine .sb-mark { margin: 0 8px 0 4px; }
+  .stab { width: auto; flex-direction: row; padding: 9px 12px; }
+  .stab .lbl { writing-mode: horizontal-tb; transform: none; }
+  .stab[aria-selected="true"]::before { left: 8px; right: 8px; top: auto; bottom: -1px; width: auto; height: 3px; }
+  .cab, .ct-top { grid-template-columns: 1fr 1fr; }
+  .erow { grid-template-columns: 130px 1fr 92px; gap: 10px; }
+}
+@media (max-width: 560px) {
+  .cab, .ct-top { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,200 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import GreenCabinet from '../components/GreenCabinet.astro';
+import GoldNorthStar from '../components/GoldNorthStar.astro';
+import RedTracker from '../components/RedTracker.astro';
+
+const specimens = (await getCollection('specimens')).sort((a, b) =>
+  a.id.localeCompare(b.id)
+);
+
+const pageUrl = Astro.site ? new URL('/', Astro.site).href : '/';
+const iso = (d: Date) => d.toISOString().slice(0, 10);
+
+// ── JSON-LD: dogfood the GEO method on ourselves ───────────────────────────
+const orgLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'The Knowledge Gardens',
+  url: 'https://theknowledgegardens.com',
+  department: {
+    '@type': 'Organization',
+    name: 'Marketing Knowledge Garden',
+    url: pageUrl,
+  },
+};
+
+const cabinetLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Marketing Knowledge Garden — Specimen Cabinet',
+  description:
+    "The Knowledge Gardens' marketing intelligence kept as cited, dated specimens — every message, proof, objection, and channel result.",
+  numberOfItems: specimens.length,
+  itemListElement: specimens.map((s, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: {
+      '@type': 'CreativeWork',
+      name: s.data.title,
+      text: (s.body ?? '').trim(),
+      about: s.data.type,
+      creator: s.data.provenance,
+      citation: s.data.source,
+      dateModified: iso(s.data.freshness),
+      isPartOf: { '@type': 'CollectionPage', name: 'Marketing Knowledge Garden', url: pageUrl },
+    },
+  })),
+};
+
+const today = new Date()
+  .toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })
+  .toUpperCase();
+
+const title = 'Marketing Knowledge Garden — The Knowledge Gardens';
+const description =
+  "The internal specimen cabinet where The Knowledge Gardens grows, verifies, and disperses its marketing intelligence — every message, proof, objection, and result kept as a cited, dated specimen.";
+---
+<Base title={title} description={description} jsonLd={[orgLd, cabinetLd]}>
+  <div class="board-top">
+    <div class="wall">
+      <div class="lockup">
+        <b>Knowledge Gardens</b>
+        <span class="eng">· MARKETING · MktKG</span>
+      </div>
+      <div class="eng">SPECIMEN CABINET · INTERNAL · {today}</div>
+    </div>
+  </div>
+
+  <main class="page">
+    <div class="app" data-app data-state="green">
+      <!-- herbarium spine — tab-based surface switching, never scrolled -->
+      <div class="spine" role="tablist" aria-label="Surfaces">
+        <div class="sb-mark" data-gear data-teeth="10" data-size="34" data-stroke="var(--copper-deep)" data-sw="1.6"></div>
+        <button class="stab" type="button" role="tab" data-tab="green" aria-selected="true" aria-label="Specimen Cabinet"><span class="dot"></span><span class="lbl">Cabinet</span></button>
+        <button class="stab" type="button" role="tab" data-tab="gold" aria-selected="false" aria-label="Presence in AI Answers"><span class="dot"></span><span class="lbl">AI Answers</span></button>
+        <button class="stab" type="button" role="tab" data-tab="red" aria-selected="false" aria-label="Citation Tracker"><span class="dot"></span><span class="lbl">Citations</span></button>
+      </div>
+
+      <div class="app-body">
+        <div class="app-bar">
+          <div class="bc"><span>KNOWLEDGE GARDENS</span><span class="sep">·</span><b>MktKG</b><span class="acc-dot"></span></div>
+          <div class="eng">SESSION {today} · OPERATOR · XRWORKERS</div>
+        </div>
+        <div class="app-canvas">
+          <GreenCabinet />
+          <GoldNorthStar />
+          <RedTracker />
+        </div>
+      </div>
+    </div>
+
+    <footer class="foot-bar">
+      <span class="tag">Marketing Knowledge Garden — verified ground truth, dispersed as signal.</span>
+      <span class="eng">KNOWLEDGE GARDENS · MktKG · XRWORKERS</span>
+    </footer>
+  </main>
+</Base>
+
+<script>
+  // ── Schematic primitives (gear / broadcast / halo) + spine tabs + type filter.
+  // Adapted from the Design System board.js (Plate Set 07).
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (n, a) => {
+    const e = document.createElementNS(NS, n);
+    for (const k in a) e.setAttribute(k, a[k]);
+    return e;
+  };
+
+  function drawGear(host) {
+    const teeth = +host.dataset.teeth || 12;
+    const stroke = host.dataset.stroke || 'var(--steel)';
+    const sw = +host.dataset.sw || 1.4;
+    const size = host.clientWidth || +host.dataset.size || 80;
+    const c = size / 2;
+    const Rout = size * 0.46, Rrim = size * 0.37, Rhub = size * 0.13;
+    const svg = el('svg', { viewBox: `0 0 ${size} ${size}`, width: size, height: size, fill: 'none', stroke, 'stroke-width': sw });
+    svg.setAttribute('stroke-linejoin', 'round');
+    const tw = ((Math.PI * 2 * Rrim) / teeth) * 0.42;
+    let d = '';
+    for (let i = 0; i < teeth; i++) {
+      const a0 = (i / teeth) * Math.PI * 2 - Math.PI / 2;
+      const wOut = Math.atan2(tw * 0.7, Rout);
+      const wRim = Math.atan2(tw, Rrim);
+      const p = (r, a) => `${(c + r * Math.cos(a)).toFixed(2)} ${(c + r * Math.sin(a)).toFixed(2)}`;
+      d += `M ${p(Rrim, a0 - wRim)} L ${p(Rout, a0 - wOut)} L ${p(Rout, a0 + wOut)} L ${p(Rrim, a0 + wRim)} `;
+    }
+    svg.appendChild(el('path', { d }));
+    svg.appendChild(el('circle', { cx: c, cy: c, r: Rrim }));
+    svg.appendChild(el('circle', { cx: c, cy: c, r: Rhub }));
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * Math.PI * 2;
+      svg.appendChild(el('line', {
+        x1: c + Rhub * Math.cos(a), y1: c + Rhub * Math.sin(a),
+        x2: c + Rrim * 0.92 * Math.cos(a), y2: c + Rrim * 0.92 * Math.sin(a),
+        'stroke-width': sw * 0.7, opacity: 0.5,
+      }));
+    }
+    host.appendChild(svg);
+  }
+
+  function drawHalo(host) {
+    const size = host.clientWidth || 200, c = size / 2;
+    const stroke = host.dataset.stroke || 'var(--dim-faint)';
+    const svg = el('svg', { viewBox: `0 0 ${size} ${size}`, width: '100%', height: '100%', fill: 'none', stroke });
+    svg.appendChild(el('circle', { cx: c, cy: c, r: c * 0.94, 'stroke-width': 1, 'stroke-dasharray': '2 6' }));
+    svg.appendChild(el('circle', { cx: c, cy: c, r: c * 0.7, 'stroke-width': 1 }));
+    const ticks = 48;
+    for (let i = 0; i < ticks; i++) {
+      const a = (i / ticks) * Math.PI * 2;
+      const long = i % 4 === 0;
+      const r1 = c * 0.94, r2 = c * (long ? 0.86 : 0.9);
+      svg.appendChild(el('line', { x1: c + r1 * Math.cos(a), y1: c + r1 * Math.sin(a), x2: c + r2 * Math.cos(a), y2: c + r2 * Math.sin(a), 'stroke-width': long ? 1.2 : 0.8 }));
+    }
+    host.prepend(svg);
+  }
+
+  function init() {
+    document.querySelectorAll('[data-gear]').forEach(drawGear);
+    document.querySelectorAll('[data-halo]').forEach(drawHalo);
+
+    // herbarium-spine tabs
+    const app = document.querySelector('[data-app]');
+    if (app) {
+      const tabs = app.querySelectorAll('[data-tab]');
+      const setState = (s) => {
+        app.dataset.state = s;
+        tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === s)));
+        app.querySelectorAll('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== s; });
+      };
+      tabs.forEach((t) => t.addEventListener('click', () => setState(t.dataset.tab)));
+      setState(app.dataset.state || 'green');
+    }
+
+    // GREEN — type filter
+    const fbar = document.querySelector('[data-filters]');
+    const cab = document.querySelector('[data-cab]');
+    if (fbar && cab) {
+      const chips = fbar.querySelectorAll('.fchip');
+      const cards = cab.querySelectorAll('.spcard');
+      const empty = cab.querySelector('[data-cab-empty]');
+      fbar.addEventListener('click', (ev) => {
+        const btn = ev.target.closest('.fchip');
+        if (!btn) return;
+        const f = btn.dataset.filter;
+        chips.forEach((c) => c.setAttribute('aria-pressed', String(c === btn)));
+        let shown = 0;
+        cards.forEach((card) => {
+          const show = f === 'all' || card.dataset.type === f;
+          card.hidden = !show;
+          if (show) shown++;
+        });
+        if (empty) empty.hidden = shown > 0;
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+</script>

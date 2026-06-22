@@ -1,0 +1,6 @@
+# Marketing Knowledge Garden — citation-first. Crawl freely.
+User-agent: *
+Allow: /
+
+# AI / LLM citation manifest:
+# https://marketing.theknowledgegardens.com/llms.txt

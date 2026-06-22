@@ -1,0 +1,269 @@
+/* ════════════════════════════════════════════════════════════════════════
+   MARKETING KNOWLEDGE GARDEN (MktKG) — VISUAL SYSTEM
+   The garden's seed-dispersal organ. Verified ground truth → signal,
+   broadcast to humans AND AI engines.
+
+   Aesthetic: Victorian botanical herbarium × engineering schematic.
+
+   LOCKED TOKENS — do not deviate:
+     · parchment  #F5F0E8   (never dark)
+     · Cormorant Garamond (display) + Space Mono (technical)
+     · Teal #1A5C5C · Gold #C9A84C · Copper #B87333 · Steel #71797E · cream · ink
+     · metals: Copper + Steel only (never brass)
+     · accent law: Copper PRIMARY · Gold = signal/amplification, ≤12px only
+
+   Source: Knowledge Gardens Design System — mktkg/mktkg.css (Plate Set 07, Rev A).
+   Fonts are loaded via @fontsource in the base layout (self-hosted), so the
+   Google Fonts @import from the design source is intentionally omitted here.
+   ════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── PARCHMENT & INK ───────────────────────────────────────────────── */
+  --parchment:    #F5F0E8;   /* primary surface — LOCKED, never dark */
+  --cream:        #FBF8F1;   /* lifted card face */
+  --cream-2:      #FCFAF4;   /* brightest mount inside a frame */
+  --vellum:       #ECE3D1;   /* recessed / inset panels */
+  --fold:         #E2D6BE;   /* mid value */
+  --edge:         #D6C8AB;   /* hairlines, foxed dividers */
+  --edge-deep:    #BCAA86;   /* stronger borders */
+
+  --ink:          #211E18;   /* high-contrast text (never pure black) */
+  --ink-sepia:    #4A3A28;   /* primary body — antique brown */
+  --ink-faded:    #8C795E;   /* tertiary / annotation ink */
+  --ink-ghost:    #B6A78C;   /* faintest leader / grid */
+
+  /* ── CORE PALETTE (LOCKED) ─────────────────────────────────────────── */
+  --teal:         #1A5C5C;   /* structural botanical line — the garden */
+  --teal-deep:    #103E3E;
+  --teal-pale:    #BFD2CF;
+  --teal-wash:    #E2EAE6;
+
+  --copper:       #B87333;   /* PRIMARY accent — the metal of action */
+  --copper-deep:  #8A5526;
+  --copper-pale:  #E6CDB0;
+  --copper-wash:  #F0E4D5;
+
+  --gold:         #C9A84C;   /* SIGNAL / amplification — ≤12px ONLY */
+  --gold-deep:    #A6862F;
+
+  --steel:        #71797E;   /* neutral metal — dimension lines, schematic */
+  --steel-deep:   #4E555A;
+  --steel-pale:   #C7CCCE;
+
+  /* ── STATE ACCENTS (the three screen spines) ──────────────────────── */
+  --state-green:  var(--teal);     /* GREEN — verified, in the cabinet */
+  --state-gold:   var(--gold-deep);/* GOLD  — aspirational north star */
+  --state-red:    #9E3B2E;         /* RED   — citation alert / tracker  */
+  --state-red-pale:#E3BDB4;
+
+  /* ── SCHEMATIC LINE TOKENS ─────────────────────────────────────────── */
+  --rule:         var(--edge);
+  --rule-strong:  var(--edge-deep);
+  --dim:          var(--steel);          /* dimension lines = steel */
+  --dim-faint:    rgba(113,121,126,.45);
+  --leader:       var(--steel-deep);
+
+  /* ── ELEVATION — pages sit on a wall, warm + short ─────────────────── */
+  --sh-1: 0 1px 0 var(--edge);
+  --sh-2: 0 1px 0 var(--edge), 0 2px 5px rgba(74,58,40,.08);
+  --sh-3: 0 1px 0 var(--edge), 0 8px 20px rgba(74,58,40,.11);
+  --sh-plate: 0 1px 0 var(--edge), 0 14px 36px rgba(74,58,40,.16), 0 3px 8px rgba(74,58,40,.10);
+  --sh-inset: inset 0 1px 0 rgba(255,255,255,.5), inset 0 -1px 0 rgba(74,58,40,.07);
+
+  /* ── RADII — paper isn't round ─────────────────────────────────────── */
+  --r-xs: 2px;  --r-sm: 3px;  --r-md: 5px;  --r-lg: 8px;
+  --r-pill: 999px; --r-disk: 50%;
+
+  /* ── TYPE ──────────────────────────────────────────────────────────── */
+  --display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --mono:    'Space Mono', 'IBM Plex Mono', ui-monospace, monospace;
+
+  --tr-loose: 0.22em;   /* mono eng labels */
+  --tr-wide:  0.12em;
+
+  /* ── TEXTURE ───────────────────────────────────────────────────────── */
+  --grid: rgba(113,121,126,.10);
+  --grid-strong: rgba(113,121,126,.18);
+  --noise: url("data:image/svg+xml;utf8,<svg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.31 0 0 0 0 0.18 0 0 0 0.06 0'/></filter><rect width='180' height='180' filter='url(%23n)'/></svg>");
+
+  --ease: cubic-bezier(.2,.8,.2,1);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--parchment);
+  background-image: var(--noise);
+  color: var(--ink-sepia);
+  font-family: var(--display);
+  font-size: 18px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ── TYPE SPECIMENS ──────────────────────────────────────────────────── */
+.display {
+  font-family: var(--display);
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+.serif-italic {
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 500;
+  color: var(--ink-sepia);
+}
+.eng {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: var(--tr-loose);
+  text-transform: uppercase;
+  color: var(--ink-faded);
+}
+.eng-sm { font-size: 9px; }
+.data {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .01em;
+  color: var(--ink);
+}
+.tag {  /* Space-Mono Latin specimen tag */
+  font-family: var(--mono);
+  font-style: italic;
+  font-size: 11px;
+  letter-spacing: .04em;
+  color: var(--ink-faded);
+}
+
+/* ── SCHEMATIC PRIMITIVES ────────────────────────────────────────────── */
+
+/* dimension line: steel rule with end ticks + a centered measurement chip */
+.dim {
+  position: relative;
+  height: 1px;
+  background: var(--dim);
+  flex: 1;
+}
+.dim::before, .dim::after {
+  content: ""; position: absolute; top: -4px;
+  width: 1px; height: 9px; background: var(--dim);
+}
+.dim::before { left: 0; }
+.dim::after  { right: 0; }
+.dim-row { display: flex; align-items: center; gap: 10px; }
+.dim-chip {
+  font-family: var(--mono); font-size: 10px; font-weight: 700;
+  letter-spacing: .1em; color: var(--steel-deep);
+  background: var(--parchment); padding: 0 6px; white-space: nowrap;
+}
+
+/* dotted leader ending in a node */
+.leader {
+  flex: 1; height: 0;
+  border-top: 1px dotted var(--leader);
+  position: relative;
+}
+.leader::after {
+  content: ""; position: absolute; right: -3px; top: -3px;
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--copper);
+}
+
+/* a ticked corner annotation bracket */
+.bracket {
+  border: 1px solid var(--steel);
+  border-bottom: none;
+  height: 9px;
+}
+
+/* engineering callout dot + value */
+.callout { display: inline-flex; align-items: center; gap: 7px; }
+.callout .node {
+  width: 6px; height: 6px; border-radius: 50%;
+  border: 1.5px solid var(--copper); background: var(--cream);
+}
+
+/* ── CARDS / FRAMES ──────────────────────────────────────────────────── */
+.plate {
+  background: var(--cream);
+  border: 1px solid var(--edge);
+  box-shadow: var(--sh-2);
+}
+.specimen {
+  background: var(--cream);
+  border: 1px solid var(--edge);
+  border-radius: var(--r-xs);
+  box-shadow: var(--sh-2);
+  position: relative;
+}
+
+/* freshness wax-seal / stamp */
+.stamp {
+  font-family: var(--mono); font-weight: 700;
+  font-size: 9px; letter-spacing: .14em; text-transform: uppercase;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 8px; border-radius: var(--r-pill);
+  border: 1px solid currentColor;
+}
+.stamp .pip { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.stamp.fresh   { color: var(--teal); }
+.stamp.aging   { color: var(--copper-deep); }
+.stamp.stale   { color: var(--state-red); }
+
+/* the ≤12px gold signal mote — amplification only */
+.signal {
+  font-family: var(--mono); font-weight: 700;
+  font-size: 11px; letter-spacing: .06em;
+  color: var(--gold-deep);
+  display: inline-flex; align-items: center; gap: 5px;
+}
+.signal .ray {
+  width: 9px; height: 9px; flex: none;
+  color: var(--gold);
+}
+
+/* botanical type chip */
+.type-chip {
+  font-family: var(--mono); font-size: 9px; font-weight: 700;
+  letter-spacing: .14em; text-transform: uppercase;
+  padding: 2px 7px; border-radius: var(--r-xs);
+  border: 1px solid var(--edge-deep); color: var(--ink-faded);
+  background: var(--vellum);
+}
+
+/* buttons */
+.btn {
+  font-family: var(--mono); font-size: 11px; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase;
+  padding: 9px 16px; border-radius: var(--r-xs); cursor: pointer;
+  border: 1px solid var(--copper-deep);
+  background: var(--copper); color: var(--cream-2);
+  transition: transform .08s var(--ease), background .18s var(--ease);
+}
+.btn:hover { background: var(--copper-deep); }
+.btn:active { transform: translateY(1px); }
+.btn.ghost {
+  background: transparent; color: var(--copper-deep);
+  border-color: var(--edge-deep);
+}
+.btn.ghost:hover { border-color: var(--copper); color: var(--copper-deep); background: var(--copper-wash); }
+
+/* a corner crop tick used on frames, like a registration mark */
+.crop { position: absolute; width: 12px; height: 12px; }
+.crop::before, .crop::after { content: ""; position: absolute; background: var(--steel); }
+.crop::before { width: 12px; height: 1px; top: 0; }
+.crop::after  { width: 1px; height: 12px; left: 0; }
+.crop.tl { top: -1px; left: -1px; }
+.crop.tr { top: -1px; right: -1px; transform: scaleX(-1); }
+.crop.bl { bottom: -1px; left: -1px; transform: scaleY(-1); }
+.crop.br { bottom: -1px; right: -1px; transform: scale(-1); }
+
+a { color: var(--teal); text-underline-offset: 3px; }
+a:hover { color: var(--copper-deep); }
+::selection { background: var(--gold); color: var(--ink); }

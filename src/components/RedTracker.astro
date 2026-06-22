@@ -1,0 +1,77 @@
+---
+// RED — Citation Tracker. Reads src/data/citations.json (via rollup()) and
+// renders an HONEST view. Empty data → honest empty-state. No invented counts.
+import { rollup } from '../lib/citations';
+
+const { isEmpty, totalChecks, totalCited, updated, window, gardens } = rollup();
+const overallRate = totalChecks ? Math.round((totalCited / totalChecks) * 100) : 0;
+---
+<div data-panel="red" hidden>
+  <div class="screen-head">
+    <div>
+      <h3>Citation tracker</h3>
+      <div class="sub">Are the engines citing the garden — and is it growing?</div>
+    </div>
+    <div class="eng" style="text-align:right;">{window ?? 'WINDOW · NOT YET INSTRUMENTED'}</div>
+  </div>
+
+  {isEmpty ? (
+    <>
+      <div class="ct-top">
+        <div class="stat"><div class="k">Share of AI citations</div><div class="v empty">—</div><div class="delta idle">awaiting first check</div></div>
+        <div class="stat"><div class="k">Answers citing the garden</div><div class="v empty">—</div><div class="delta idle">no prompts logged</div></div>
+        <div class="stat"><div class="k">Median seed-to-citation</div><div class="v empty">—</div><div class="delta idle">no data yet</div></div>
+      </div>
+      <div class="empty-state">
+        <p class="es-title">No citation checks recorded yet.</p>
+        <p>This is the dogfood loop made visible — proof the method works on ourselves before we ever sell it. It fills in as we run real prompts against each engine and log whether the garden is cited, with the date of every check.</p>
+        <p class="eng" style="margin:16px 0 8px;color:var(--ink-faded);">GARDENS &amp; ENGINES TRACKED</p>
+        {gardens.map((g) => (
+          <div class="garden-block">
+            <div class="gh"><span class="gname">{g.garden.name}</span><span class="gdom">{g.garden.domain}</span></div>
+            <div class="engines">
+              {g.engines.map((e) => (
+                <div class="erow">
+                  <div class="en">{e.engine.name}<small>{e.engine.vendor}</small></div>
+                  <div class="bar-track"><div class="axis"></div></div>
+                  <div class="val"><span class="idle">—</span><small class="idle">not checked</small></div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+        <p class="await" style="margin-top:16px;">Status · awaiting first citation pass</p>
+      </div>
+    </>
+  ) : (
+    <>
+      <div class="ct-top">
+        <div class="stat"><div class="k">Answers citing the garden</div><div class="v">{totalCited}</div><div class="delta idle">of {totalChecks} checks logged</div></div>
+        <div class="stat"><div class="k">Overall citation rate</div><div class="v">{overallRate}%</div><div class="delta idle">across all engines</div></div>
+        <div class="stat"><div class="k">Last updated</div><div class="v" style="font-size:24px;">{updated ?? '—'}</div><div class="delta idle">{window ?? 'window not set'}</div></div>
+      </div>
+      {gardens.map((g) => (
+        <div class="garden-block">
+          <div class="gh"><span class="gname">{g.garden.name}</span><span class="gdom">{g.garden.domain}</span></div>
+          <div class="engines">
+            <div class="eyebrow"><span>ENGINE · CITATION RATE</span><span class="data" style="font-size:9px;color:var(--ink-faded);">0 ——— 50 ——— 100%</span></div>
+            {g.engines.map((e) => {
+              const rate = e.total ? Math.round((e.cited / e.total) * 100) : 0;
+              return (
+                <div class="erow">
+                  <div class="en">{e.engine.name}<small>{e.engine.vendor}</small></div>
+                  <div class="bar-track">
+                    <div class="axis"></div>
+                    <div class="tick" style="left:25%"></div><div class="tick" style="left:50%"></div><div class="tick" style="left:75%"></div>
+                    {e.total ? (<><div class="fill" style={`width:${rate}%`}></div><div class="cap-node" style={`left:${rate}%`}></div></>) : null}
+                  </div>
+                  <div class="val">{e.total ? `${rate}%` : '—'}<small class="idle">{e.lastChecked ?? 'not checked'}</small></div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      ))}
+    </>
+  )}
+</div>

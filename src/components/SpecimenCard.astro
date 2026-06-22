@@ -1,0 +1,29 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { render } from 'astro:content';
+import { freshnessFrom } from '../lib/freshness';
+
+interface Props {
+  entry: CollectionEntry<'specimens'>;
+  plate: string; // "PL. 01"
+}
+
+const { entry, plate } = Astro.props;
+const { title, type, source, provenance, freshness } = entry.data;
+const f = freshnessFrom(freshness);
+// The markdown BODY is the Citation Capsule.
+const { Content } = await render(entry);
+---
+<article class="spcard" data-type={type}>
+  <div class="top">
+    <span class="plate-no">{plate}</span>
+    <span class:list={['stamp', f.state]}><span class="pip"></span>{f.label}</span>
+  </div>
+  <span class="type-chip">{type}</span>
+  <h4>{title}</h4>
+  <div class="src">SRC · {source}</div>
+  <div class="cap-q"><Content /></div>
+  <div class="foot">
+    <span class="prov">PROV · {provenance}</span>
+  </div>
+</article>

@@ -1,0 +1,43 @@
+---
+import { getCollection } from 'astro:content';
+import SpecimenCard from './SpecimenCard.astro';
+
+// Sort by filename (01-, 02- …) so plate numbers read in cabinet order.
+const specimens = (await getCollection('specimens')).sort((a, b) =>
+  a.id.localeCompare(b.id)
+);
+
+const typeOrder = [
+  'Message', 'Tagline', 'ICP', 'Objection', 'Proof', 'Competitor', 'Citation Capsule',
+];
+const counts = new Map<string, number>();
+for (const s of specimens) counts.set(s.data.type, (counts.get(s.data.type) ?? 0) + 1);
+const typesPresent = typeOrder.filter((t) => counts.has(t));
+
+const plate = (i: number) => 'PL. ' + String(i + 1).padStart(2, '0');
+---
+<div data-panel="green">
+  <div class="screen-head">
+    <div>
+      <h3>The Specimen Cabinet</h3>
+      <div class="sub">Verified ground truth, mounted and ready to disperse.</div>
+    </div>
+    <div style="text-align:right;">
+      <div class="eng" style="margin-bottom:4px;">DRAWER · CABINET A</div>
+      <span class="callout"><span class="node"></span><span class="data" style="font-size:12px;">{specimens.length} mounted</span></span>
+    </div>
+  </div>
+
+  <div class="filters" data-filters>
+    <span class="flabel">Filter</span>
+    <button class="fchip" data-filter="all" aria-pressed="true">All<span class="ct">{specimens.length}</span></button>
+    {typesPresent.map((t) => (
+      <button class="fchip" data-filter={t} aria-pressed="false">{t}<span class="ct">{counts.get(t)}</span></button>
+    ))}
+  </div>
+
+  <div class="cab" data-cab>
+    {specimens.map((s, i) => <SpecimenCard entry={s} plate={plate(i)} />)}
+    <div class="cab-empty" data-cab-empty hidden>No specimens of this type in the cabinet yet.</div>
+  </div>
+</div>
