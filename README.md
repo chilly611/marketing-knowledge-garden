@@ -1,5 +1,9 @@
 # Marketing Knowledge Garden (MktKG)
 
+<p align="center">
+  <img src="public/brand/mkg-emblem.gif" alt="Marketing Knowledge Garden emblem — a brass-and-teal speaking-trumpet dispersing verified signal" width="360" />
+</p>
+
 The internal **specimen cabinet** where The Knowledge Gardens grows, verifies, and
 disperses its marketing intelligence — every message, proof, objection, and result kept
 as a cited, dated specimen. Static, markdown-fed, citation-first. No auth, no database.

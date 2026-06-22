@@ -24,6 +24,9 @@ const { title, description, jsonLd = [] } = Astro.props;
 const canonical = Astro.site
   ? new URL(Astro.url.pathname, Astro.site).href
   : Astro.url.pathname;
+const ogImage = Astro.site
+  ? new URL('/brand/mkg-emblem-512.png', Astro.site).href
+  : '/brand/mkg-emblem-512.png';
 // Guard against `</script>` breaking out of the JSON-LD block.
 const ld = (o: Record<string, unknown>) => JSON.stringify(o).replace(/</g, '\\u003c');
 ---
@@ -36,11 +39,15 @@ const ld = (o: Record<string, unknown>) => JSON.stringify(o).replace(/</g, '\\u0
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/brand/mkg-emblem-512.png" />
+    <link rel="apple-touch-icon" href="/brand/mkg-emblem-180.png" />
     <meta name="robots" content="index,follow" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt — AI citation manifest" />
     {jsonLd.map((o) => <script type="application/ld+json" set:html={ld(o)} />)}
   </head>
